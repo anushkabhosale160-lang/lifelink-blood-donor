@@ -1,0 +1,1 @@
+A responsive Blood Donor Network website built using HTML, CSS, and JavaScript. Features include donor registration, blood group search, city-based filtering, and Local Storage for managing demo donor data.
