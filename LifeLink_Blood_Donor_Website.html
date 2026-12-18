@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink | Blood Donor Network</title>
+<style>
+:root{--red:#d92332;--dark:#25252b;--muted:#686875;--pale:#fff1f2;--line:#f0dadd}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dark);background:#fff}
+header{background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid #eee}
+nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:23px;font-weight:800;color:var(--red)}.logo span{color:var(--dark)}
+nav a{color:#444;text-decoration:none;margin-left:20px;font-weight:600;font-size:14px}
+nav a:hover{color:var(--red)}
+.hero{background:linear-gradient(115deg,#fff1f2,#fff 65%);padding:75px 22px}
+.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:35px}
+.eyebrow{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(38px,5vw,58px);line-height:1.08;margin:14px 0}.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:590px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-block;border:0;border-radius:9px;padding:13px 19px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;cursor:pointer}
+.btn.secondary{background:#fff;color:var(--red);border:1px solid var(--red)}
+.heart-card{background:#fff;padding:30px;border-radius:22px;box-shadow:0 15px 45px #8f1a2517;text-align:center}
+.heart{font-size:88px}.heart-card h3{margin:10px 0}.heart-card p{font-size:14px;margin:0 auto}
+section{padding:62px 22px}.container{max-width:1120px;margin:auto}
+.section-title{text-align:center;margin-bottom:32px}.section-title h2{font-size:32px;margin:0 0 10px}.section-title p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid #eee;border-radius:15px;padding:23px;background:#fff}
+.card .emoji{font-size:30px}.card h3{margin:13px 0 8px}.card p{color:var(--muted);line-height:1.6;margin:0}
+.soft{background:#fff8f8}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.panel{background:#fff;border:1px solid #eee;border-radius:16px;padding:25px;box-shadow:0 8px 24px #22220808}
+form{display:grid;gap:13px}label{font-size:13px;font-weight:700}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #ffd0d4;border-color:var(--red)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.result{padding:12px;border-radius:8px;background:#f7f7f7;margin-top:10px;color:#444;font-size:14px}
+footer{background:#25252b;color:#fff;text-align:center;padding:28px 18px}footer p{color:#ccc;font-size:13px;margin:8px 0 0}
+@media(max-width:760px){nav{flex-wrap:wrap}nav a{margin:0 12px 0 0}.hero-inner,.grid-two{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.hero{padding:50px 20px}.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav><div class="logo">♥ <span>LifeLink</span></div><div><a href="#about">About</a><a href="#find">Find Donors</a><a href="#register">Register</a></div></nav></header>
+<main>
+<section class="hero"><div class="hero-inner"><div><div class="eyebrow">A little help can save a life</div><h1>Be someone's<br><span style="color:var(--red)">reason to live.</span></h1><p>LifeLink is a student-built blood donor directory demo that helps people understand how donors and blood requests can be connected.</p><div class="actions"><a class="btn" href="#register">Become a donor</a><a class="btn secondary" href="#find">Find a donor</a></div></div><div class="heart-card"><div class="heart">❤️</div><h3>Donate blood. Share hope.</h3><p>One thoughtful act can make a meaningful difference to someone in need.</p></div></div></section>
+<section id="about"><div class="container"><div class="section-title"><h2>How LifeLink works</h2><p>A simple concept for connecting donors and people seeking help.</p></div><div class="cards"><article class="card"><div class="emoji">📝</div><h3>1. Register</h3><p>Eligible volunteers can add a name, blood group and city in this demo form.</p></article><article class="card"><div class="emoji">🔎</div><h3>2. Search</h3><p>Filter the sample directory by blood group and city to see matching demo entries.</p></article><article class="card"><div class="emoji">🤝</div><h3>3. Connect safely</h3><p>In a real service, contact and eligibility checks should be handled securely by authorized organizations.</p></article></div></div></section>
+<section class="soft" id="find"><div class="container"><div class="section-title"><h2>Find a blood group</h2><p>Explore fictional sample entries included for demonstration.</p></div><div class="panel"><div class="form-row"><div><label for="searchGroup">Blood group</label><select id="searchGroup"><option value="">All groups</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div><div><label for="searchCity">City</label><input id="searchCity" placeholder="e.g. Pune"></div></div><div id="results" aria-live="polite"></div><p class="note">Demo only: all names and entries shown here are fictional. Do not use this page to seek medical help or arrange a real donation.</p></div></div></section>
+<section id="register"><div class="container"><div class="section-title"><h2>Volunteer registration</h2><p>Try adding a fictional donor entry to test the form.</p></div><div class="grid-two"><div class="panel"><form id="donorForm"><div><label for="name">Name (demo)</label><input id="name" required maxlength="40" placeholder="Enter a sample name"></div><div class="form-row"><div><label for="group">Blood group</label><select id="group" required><option value="">Choose</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div><div><label for="city">City</label><input id="city" required maxlength="40" placeholder="e.g. Mumbai"></div></div><button class="btn" type="submit">Add demo donor</button><div id="message" class="result" role="status">Your test entry will be saved only in this browser.</div></form></div><div class="panel"><h3>Important safety note</h3><p style="line-height:1.7;color:var(--muted)">This is a front-end learning project, not a real blood bank or emergency service. It does not verify donors, check medical eligibility, or send requests to hospitals. Real deployments need secure backend storage, privacy safeguards and coordination with licensed blood banks.</p><p class="note">Please use fictional details while testing this portfolio demo.</p></div></div></div></section>
+</main>
+<footer>♥ LifeLink — Blood Donor Network Demo<p>Built with HTML, CSS and JavaScript · Educational portfolio project</p></footer>
+<script>
+const sampleDonors=[
+ {name:"Aarav (Sample)",group:"O+",city:"Pune"},
+ {name:"Meera (Sample)",group:"A+",city:"Mumbai"},
+ {name:"Kabir (Sample)",group:"B+",city:"Satara"},
+ {name:"Isha (Sample)",group:"AB+",city:"Pune"},
+ {name:"Riya (Sample)",group:"O-",city:"Mumbai"}
+];
+const saved=JSON.parse(localStorage.getItem("lifelinkDemoDonors")||"[]");
+let donors=[...sampleDonors,...saved];
+const results=document.getElementById("results");
+function render(){
+ const g=document.getElementById("searchGroup").value;
+ const c=document.getElementById("searchCity").value.trim().toLowerCase();
+ const found=donors.filter(d=>(!g||d.group===g)&&(!c||d.city.toLowerCase().includes(c)));
+ results.innerHTML=found.length?found.map(d=>`<div class="result"><strong>${escapeHTML(d.name)}</strong> · ${escapeHTML(d.group)} · ${escapeHTML(d.city)}</div>`).join(""):'<div class="result">No matching demo entries. Try another filter.</div>';
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+document.getElementById("searchGroup").addEventListener("change",render);
+document.getElementById("searchCity").addEventListener("input",render);
+document.getElementById("donorForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const entry={name:document.getElementById("name").value.trim(),group:document.getElementById("group").value,city:document.getElementById("city").value.trim()};
+ if(!entry.name||!entry.group||!entry.city)return;
+ saved.push(entry);localStorage.setItem("lifelinkDemoDonors",JSON.stringify(saved));donors.push(entry);
+ document.getElementById("message").textContent="Demo donor added successfully in this browser.";
+ e.target.reset();render();
+});
+render();
+</script>
+</body>
+</html>
